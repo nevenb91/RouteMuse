@@ -1,0 +1,5 @@
+import mongoose from 'mongoose';
+const activitySchema=new mongoose.Schema({time:String,category:String,title:{type:String,required:true},description:String,location:String,costEstimate:{type:Number,default:0},bookingTip:String},{_id:false});
+const daySchema=new mongoose.Schema({day:Number,note:String,headline:String,activities:[activitySchema]},{_id:false});
+const tripSchema=new mongoose.Schema({user:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true,index:true},destination:{type:String,required:true,trim:true,maxlength:120},startDate:{type:String,required:true},durationDays:{type:Number,required:true,min:1,max:14},budget:{type:Number,required:true,min:0,max:100000},interests:{type:String,maxlength:600,default:''},travelStyle:{type:String,maxlength:100,default:''},personalNote:{type:String,maxlength:2000,default:''},itinerary:{title:String,tagline:String,overview:String,days:[daySchema]},source:{type:String,enum:['ai','demo'],default:'ai'}},{timestamps:true});
+export default mongoose.model('Trip',tripSchema);
